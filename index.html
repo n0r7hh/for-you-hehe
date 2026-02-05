@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet">
+
+  <title>For Angel ❤️</title>
+  <link rel="stylesheet" href="style.css?v=99" />
+</head>
+
+<body>
+
+  <!-- ============== SCENE 1: ENVELOPE ============== -->
+  <section class="screen" id="sceneEnvelope">
+    <div class="envStage">
+      <div class="floralBg" aria-hidden="true"></div>
+
+      <div class="envWrap" id="envWrap" role="button" tabindex="0" aria-label="Open envelope">
+        <div class="envBody" aria-hidden="true"></div>
+
+        <!-- CLIP WINDOW -->
+        <div class="envWindow" aria-hidden="true">
+          <div class="envLetter" id="envLetter">
+            <div class="envSmallTop">To my sweetest girl</div>
+            <div class="envName">Angel Antonette</div>
+
+            <div class="envPhotoCut">
+              <img src="assets/angel.jpg" alt="Angel photo" />
+            </div>
+          </div>
+        </div>
+
+        <div class="envPocket" aria-hidden="true"></div>
+        <div class="envFlap" aria-hidden="true"></div>
+
+      </div>
+
+      <div class="envHint" id="envHint">(tap the red envelope to open)</div>
+    </div>
+  </section>
+
+  <!-- ============== SCENE 2: MY DEAREST ANGEL (fade) ============== -->
+  <section class="screen hidden" id="sceneLetter">
+    <div class="letterCard fade" id="letterCard">
+      <h1 class="dearestTitle">My Dearest Angel,</h1>
+      <p class="letterBody" id="introText"></p>
+      <button id="continueBtn" class="continueBtn">continue</button>
+    </div>
+  </section>
+
+  <!-- ============== SCENE 3: QUESTION (fade + typewriter only here) ============== -->
+  <section class="screen hidden" id="sceneQuestion">
+    <div class="valCard fade" id="valCard">
+      <div class="questionWrap">
+        <div class="qSmall" id="qSmall"></div>
+        <div class="qBig" id="qBig"></div>
+      </div>
+
+      <div class="valBtns" id="valBtns">
+        <button id="yesBtn" class="valBtn yes">YES</button>
+        <button id="noBtn" class="valBtn no">NO</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCENE 4: FLOWERS (fade) ============== -->
+  <section class="screen hidden" id="sceneFinal">
+    <div class="finalSceneCard fade" id="finalSceneCard">
+      <h2 class="finalTitle">Flowers for my Valentine</h2>
+      <p class="finalText" id="finalText"></p>
+
+      <img
+        class="finalFlowers"
+        src="assets/final-flowers.png"
+        alt="Flowers"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <!-- Music -->
+  <audio id="bgm" src="assets/music.mp3" preload="auto" loop></audio>
+
+  <script src="script.js?v=99"></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root{
+  --red:#b1121f;
+  --maroon:#7a0f1b;
+  --ink:#2f2323;
+  --shadow: rgba(0,0,0,0.16);
+  --tap:56px;
+}
+
+body{
+  margin:0;
+  background: url("assets/paper.jpg") center/cover fixed no-repeat;
+  color:var(--ink);
+  font-family: system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  touch-action: manipulation;
+}
+
+.screen{
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:
+    calc(18px + env(safe-area-inset-top))
+    16px
+    calc(18px + env(safe-area-inset-bottom));
+}
+
+.hidden{ display:none; }
+
+/* ===== Fade ===== */
+.fade{
+  opacity:0;
+  transform: translateY(10px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.fade.show{
+  opacity:1;
+  transform:none;
+}
+
+/* ================= SCENE 1 ================= */
+.envStage{
+  width:min(520px, 92vw);
+  display:grid;
+  place-items:center;
+  gap: 10px;
+  position:relative;
+}
+
+.envHint{
+  z-index:1;
+  font-family:"Playfair Display", serif;
+  font-style: italic;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+/* ✅ Envelope size + proportions like reference (wider than tall) */
+.envWrap{
+  position:relative;
+  width:min(560px, 92vw);
+  aspect-ratio: 16 / 10;   /* ✅ real envelope rectangle */
+  height:auto;             /* let aspect-ratio control height */
+  cursor:pointer;
+  z-index:1;
+  user-select:none;
+}
+
+/* ✅ Main envelope body: solid with realistic shading */
+.envBody{
+  position:absolute;
+  inset:0;
+  border-radius: 14px;
+  z-index:1;
+  overflow:hidden;
+
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,0.18), rgba(0,0,0,0) 60%),
+    linear-gradient(180deg, #b1121f 0%, #9b0f1a 100%);
+
+  box-shadow: 0 26px 70px var(--shadow);
+}
+
+/* subtle border/inner bevel like ref */
+.envBody::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255,255,255,0.06),
+    inset 0 -24px 40px rgba(0,0,0,0.18);
+  pointer-events:none;
+}
+
+/* closed: fully hidden (letter reveal container) */
+.envWindow{
+  position:absolute;
+  left:0;
+  right:0;
+  top: 42%;
+  height: 0%;
+  overflow:hidden;
+  border-radius:14px;
+  z-index:2;
+  transition: height 650ms cubic-bezier(.2,.8,.2,1), top 650ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* ✅ Longer paper like reference */
+.envLetter{
+  position:absolute;
+  left:50%;
+  top: 10px;
+  transform: translateX(-50%);
+  width: 86%;
+  height: 310px; /* ✅ a bit longer than before */
+  background: radial-gradient(circle at 30% 20%, #fff7e6, #f2e2c7);
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.10);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.12);
+  padding: 18px 16px 12px;
+  text-align:center;
+}
+
+.envSmallTop{
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 14px;
+  opacity: .85;
+  margin-bottom: 6px;
+}
+
+.envName{
+  font-family:"Great Vibes", cursive;
+  font-size: 54px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+/* ✅ Keep circle inside the cream paper */
+.envPhotoCut{
+  width: 160px;
+  height: 160px;
+  margin: -26px auto 0; /* ✅ moved up more */
+  border-radius: 999px;
+  overflow:hidden;
+  border: 6px solid var(--red);
+  box-shadow: 0 14px 30px rgba(0,0,0,.16);
+  background:#fff;
+}
+.envPhotoCut img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* ✅ Pocket (front) - solid, with seam shadows like reference */
+.envPocket{
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  z-index:3;
+  pointer-events:none;
+}
+
+/* pocket fill */
+.envPocket::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  background: #b1121f;
+
+  /* pocket shape (top edge sits around mid) */
+  clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
+}
+
+/* seam shading (gives the “envelope fold” look) */
+.envPocket::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(135deg, rgba(0,0,0,0.30), rgba(0,0,0,0) 45%) left/50% 100% no-repeat,
+    linear-gradient(225deg, rgba(0,0,0,0.30), rgba(0,0,0,0) 45%) right/50% 100% no-repeat,
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.20));
+  opacity: 0.95;
+  pointer-events:none;
+}
+
+/* ✅ Flap: cleaner + seam shadow line */
+.envFlap{
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  z-index:4;
+  background: #b1121f;
+
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top center;
+  transition: transform 650ms cubic-bezier(.2,.8,.2,1);
+  backface-visibility:hidden;
+
+  box-shadow: inset 0 -18px 26px rgba(0,0,0,0.20);
+}
+
+/* flap edge line (the dark V seam) */
+.envFlap::after{
+  content:"";
+  position:absolute;
+  left:6%;
+  right:6%;
+  top: 18%;
+  height: 70%;
+  clip-path: polygon(0 0, 100% 0, 50% 70%);
+  box-shadow: 0 12px 18px rgba(0,0,0,0.35);
+  opacity:0.55;
+  pointer-events:none;
+}
+
+/* OPEN */
+.envWrap.open .envWindow{
+  top: 4%;
+  height: 92%;
+}
+.envWrap.open .envFlap{
+  transform: rotateX(180deg);
+}
+
+/* ================= SCENE 2 ================= */
+.letterCard{
+  width:min(640px, 92vw);
+  background: radial-gradient(circle at 30% 20%, #fbf2dc, #f3e2c4);
+  padding: 24px 22px 22px;
+  border-radius: 14px;
+  text-align:center;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.16);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.dearestTitle{
+  font-family:"Great Vibes", cursive;
+  font-size: clamp(34px, 7.8vw, 50px);
+  margin: 0 0 10px;
+  color: var(--maroon);
+}
+
+.letterBody{
+  font-family:"Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(15px, 4.2vw, 18px);
+  line-height: 1.75;
+  margin: 0;
+  white-space: pre-line;
+  color: #3a2c2c;
+}
+
+.continueBtn{
+  margin-top: 16px;
+  min-height: var(--tap);
+  padding: 12px 30px;
+  border-radius: 999px;
+  border: none;
+  background: var(--red);
+  color: #fff;
+  font-family:"Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  cursor:pointer;
+  box-shadow: 0 16px 35px rgba(177,18,31,0.22);
+}
+.continueBtn:active{ transform: scale(0.98); }
+
+/* ================= SCENE 3 ================= */
+.valCard{
+  width:min(560px, 92vw);
+  background: radial-gradient(circle at 30% 20%, #fbf2dc, #f3e2c4);
+  border-radius: 16px;
+  padding: 28px 22px 22px;
+  text-align:center;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.16);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.questionWrap{ margin-bottom: 18px; }
+
+.qSmall{
+  font-weight: 900;
+  letter-spacing: 6px;
+  font-size: 16px;
+  color: var(--maroon);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  min-height: 22px;
+}
+
+.qBig{
+  font-family:"Great Vibes", cursive;
+  font-size: clamp(58px, 13vw, 92px);
+  line-height: 1;
+  color: var(--red);
+  min-height: 1em;
+}
+
+.valBtns{
+  display:flex;
+  justify-content:center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.valBtn{
+  min-height: var(--tap);
+  min-width: 150px;
+  padding: 12px 26px;
+  border-radius: 10px;
+  border: 2px solid rgba(0,0,0,0.12);
+  background: var(--red);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor:pointer;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.14);
+}
+.valBtn:active{ transform: scale(0.98); }
+
+/* ================= SCENE 4 ================= */
+.finalSceneCard{
+  width:min(600px, 92vw);
+  background: radial-gradient(circle at 30% 20%, #fbf2dc, #f3e2c4);
+  border-radius: 16px;
+  padding: 26px 22px 30px;
+  text-align:center;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.16);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.finalTitle{
+  margin: 0 0 10px;
+  font-family:"Playfair Display", serif;
+  font-style: italic;
+  color: var(--maroon);
+  font-size: 22px;
+}
+
+.finalText{
+  margin:0;
+  font-family:"Playfair Display", serif;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-line;
+  color:#3a2c2c;
+}
+
+/* bouquet size (~30% bigger) */
+#sceneFinal img.finalFlowers{
+  width: min(416px, 82vw) !important;
+  height: auto !important;
+  margin: 14px auto 0 !important;
+  display:block !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,0.12));
+}
+/* ===== ENVELOPE SEAM OVERRIDE (PASTE AT VERY BOTTOM) ===== */
+/* This removes the “big triangle” look and makes it like the reference */
+
+.envPocket::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
+
+  /* ✅ subtle pocket depth only (no triangle seams) */
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.22));
+  opacity: 0.95;
+  pointer-events:none;
+}
+
+
